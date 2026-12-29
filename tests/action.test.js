@@ -40,7 +40,7 @@ async function scenario(t, inputs = {}, handler) {
   const calls = [];
   const logs = [];
   const fetchImpl = async (url, options) => {
-    calls.push({ url, options, body: JSON.parse(options.body) });
+    calls.push({ url, options, body: options.body ? JSON.parse(options.body) : undefined });
     if (handler) return handler(url, options);
     const data = url.endsWith('/sbom-shield/audit') ? fixtures.sbom : fixtures.domain;
     return new Response(JSON.stringify(data), { status: 200 });
@@ -118,6 +118,8 @@ test('accepts SPDX JSON', async t => {
 
 test('rejects invalid inputs before sending requests', async t => {
   const cases = [
+    { 'auto-sbom': 'false' },
+    { 'auto-sbom': 'sometimes' },
     {},
     { domain: 'https://example.com/path' },
     { 'sbom-path': 'missing.json' },
