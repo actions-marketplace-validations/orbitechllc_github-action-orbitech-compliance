@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check SBOM and domain
         id: security
-        uses: primalCam/github-action-orbitech-compliance@v1.0.0
+        uses: orbitechllc/github-action-orbitech-compliance@v1.0.1
         with:
           api-key: ${{ secrets.ORBITECH_API_KEY }}
           sbom-path: sbom.cyclonedx.json
