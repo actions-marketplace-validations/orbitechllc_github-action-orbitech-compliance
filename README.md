@@ -85,6 +85,12 @@ A readable report is also added to the workflow run's **Summary** page.
 node --test tests/action.test.js
 ```
 
+## Terms and disclaimer
+
+Use of this action and of the Orbitech API is governed by the [Orbitech Terms of Service](https://api.orbitechllc.com/terms), which are the end user agreement for this product, and by the [Orbitech Privacy Policy](https://api.orbitechllc.com/privacy). The action's own code is provided under the MIT License.
+
+Results are informational software outputs. They are not legal, security-certification or compliance advice, and they do not certify compliance with any law or standard. Review findings before acting on them. Do not send real patient data or protected health information; Orbitech does not offer a HIPAA business associate agreement.
+
 ## Links
 
 - [API documentation and pricing](https://api.orbitechllc.com)
