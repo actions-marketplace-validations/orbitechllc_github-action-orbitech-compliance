@@ -1,0 +1,61 @@
+name: Orbitech SBOM and Domain Security Check
+description: Audit a CycloneDX or SPDX software bill of materials and check a domain's security with Orbitech.
+author: Orbitech LLC
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  api-key:
+    description: Orbitech API key, passed from a repository secret. Get one at https://api.orbitechllc.com.
+    required: true
+  sbom-path:
+    description: Path to a CycloneDX or SPDX JSON SBOM in the workspace. Each audit uses 1 credit.
+    required: false
+    default: ''
+  domain:
+    description: Bare domain to check, such as example.com. Each check uses 1 credit.
+    required: false
+    default: ''
+  license-policy:
+    description: SBOM license policy. Leave empty to use the API default (strict-commercial). Options are strict-commercial, enterprise-saas, and permissive-only.
+    required: false
+    default: ''
+  fail-on:
+    description: Fail if the SBOM contains a vulnerability at or above this severity. Options are none, critical, high, medium, and low.
+    required: false
+    default: none
+  domain-min-score:
+    description: Fail if the domain security score is below this value (0 to 100). Leave empty to disable.
+    required: false
+    default: ''
+  fail-on-verdict:
+    description: Fail if the SBOM audit returns an overall FAIL verdict, including license or completeness failures.
+    required: false
+    default: 'false'
+
+outputs:
+  threshold-exceeded:
+    description: true if any configured threshold was exceeded; otherwise false.
+  sbom-verdict:
+    description: Overall SBOM audit verdict.
+  sbom-vulnerabilities:
+    description: Total number of vulnerabilities found in the SBOM.
+  sbom-critical:
+    description: Number of critical SBOM vulnerabilities.
+  sbom-high:
+    description: Number of high-severity SBOM vulnerabilities.
+  sbom-completeness-score:
+    description: NTIA completeness score of the SBOM.
+  domain-score:
+    description: Domain security score from 0 to 100.
+  domain-grade:
+    description: Domain security grade.
+  domain-risk:
+    description: Domain risk tier.
+  report-path:
+    description: Path to a temporary JSON file containing the full reports.
+
+runs:
+  using: node24
+  main: index.js
